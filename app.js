@@ -266,11 +266,11 @@ const element = id => document.getElementById(id);
 const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]));
 const isDate = value => dates.some(day => day.iso === value);
 function validState(value) {
-  if (!value || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107].includes(value.version) || !Array.isArray(value.tasks) || value.tasks.length > 2000 || !value.days || typeof value.days !== "object" || Array.isArray(value.days)) return false;
+  if (!value || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108].includes(value.version) || !Array.isArray(value.tasks) || value.tasks.length > 2000 || !value.days || typeof value.days !== "object" || Array.isArray(value.days)) return false;
   if (value.core40 !== undefined && (!Array.isArray(value.core40) || value.core40.length > 40 || new Set(value.core40).size !== value.core40.length || !value.core40.every(id => coreProblems.some(problem => problem.id === id)))) return false;
   const ids = new Set();
   for (const task of value.tasks) {
-    if (!task || typeof task.id !== "string" || !/^[a-zA-Z0-9-]{1,100}$/.test(task.id) || ids.has(task.id) || !isDate(task.date) || typeof task.title !== "string" || !task.title.trim() || task.title.length > 160 || !categories.includes(task.category) || !Object.hasOwn(statuses, task.status) || typeof task.done !== "boolean" || typeof task.note !== "string" || task.note.length > 2000 || typeof task.time !== "string" || (task.time !== "" && !/^([01]\d|2[0-3]):[0-5]\d$/.test(task.time))) return false;
+    if (!task || typeof task.id !== "string" || !/^[a-zA-Z0-9-]{1,100}$/.test(task.id) || ids.has(task.id) || !isDate(task.date) || typeof task.title !== "string" || !task.title.trim() || task.title.length > 160 || !categories.includes(task.category) || !Object.hasOwn(statuses, task.status) || typeof task.done !== "boolean" || typeof task.note !== "string" || task.note.length > 2000 || typeof task.time !== "string" || (task.time !== "" && !/^([01]\d|2[0-3]):[0-5]\d$/.test(task.time)) || (task.sourceUrl !== undefined && (typeof task.sourceUrl !== "string" || !/^https:\/\/[^\s]+$/.test(task.sourceUrl)))) return false;
     ids.add(task.id);
   }
   return Object.entries(value.days).every(([date, note]) => isDate(date) && note && typeof note === "object" && typeof note.flight === "boolean" && typeof note.flightNote === "string" && (note.hotelCheck === undefined || typeof note.hotelCheck === "boolean") && (note.hotelNote === undefined || typeof note.hotelNote === "string") && typeof note.note === "string");
@@ -1152,6 +1152,510 @@ if (!storageWarning && state.version === 106) {
   state.version = 107;
   needsMigration = true;
 }
+if (!storageWarning && state.version === 107) {
+  const neuripsActivities = [
+  {
+    "id": "neurips26-rlsd",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Spotlight · Self-Distilled RLVR (RLSD) · #S4120",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S4120",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/152431"
+  },
+  {
+    "id": "neurips26-sspo",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Poster · Step-Level Self-Distilled Policy Optimization (SSPO) · #S2018",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S2018",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/154780"
+  },
+  {
+    "id": "neurips26-hyperagents",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Poster · Hyperagents (DGM-H) · #S1210",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S1210",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/153670"
+  },
+  {
+    "id": "neurips26-survive-collapse",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Poster · Survive or Collapse · #S4711",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S4711",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/154070"
+  },
+  {
+    "id": "neurips26-fgse",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Poster · When Should Agents Remember? (FGSE) · #S4111",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S4111",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/154558"
+  },
+  {
+    "id": "neurips26-memento",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Poster · Memento No More · #S2013",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S2013",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/156781"
+  },
+  {
+    "id": "neurips26-test-driven",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Spotlight · Test-Driven Code Generation · #S4524",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S4524",
+    "sourceUrl": "https://arxiv.org/abs/2602.06098"
+  },
+  {
+    "id": "neurips26-codescaler",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Poster · CodeScaler · #S4617",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S4617",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/149471"
+  },
+  {
+    "id": "neurips26-wlts",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Spotlight · WLTS · #S4105",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S4105",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/155253"
+  },
+  {
+    "id": "neurips26-seta-env",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Poster · SETA-Env · #S2818",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S2818",
+    "sourceUrl": "https://openreview.net/pdf/907f9d04fcc50a290133702505d0400659c3fb27.pdf"
+  },
+  {
+    "id": "neurips26-care-kd",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Poster · CaRE-KD · 展板号待确认",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4。资料未给出展板号，现场核对导览牌。",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/149862"
+  },
+  {
+    "id": "neurips26-memrl",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Poster · MemRL · 展板号待确认",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4。资料未给出展板号，现场核对导览牌。",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/154245"
+  },
+  {
+    "id": "neurips26-clawbenchpro",
+    "date": "2026-12-08",
+    "time": "10:00",
+    "title": "Poster · ClawBenchPro · #S3015",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 1 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S3015",
+    "sourceUrl": "https://neurips.cc/virtual/2026/loc/sydney/events/evaluations-datasets-2026"
+  },
+  {
+    "id": "neurips26-fopd",
+    "date": "2026-12-08",
+    "time": "17:00",
+    "title": "Poster · f-OPD · #S4614",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 2 · 17:00–20:00 · ICC Sydney Halls 1–4 · #S4614",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/150017"
+  },
+  {
+    "id": "neurips26-skillopt",
+    "date": "2026-12-08",
+    "time": "17:00",
+    "title": "Spotlight · SkillOpt · #S1301",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 2 · 17:00–20:00 · ICC Sydney Halls 1–4 · #S1301",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/151264"
+  },
+  {
+    "id": "neurips26-frontiersmith",
+    "date": "2026-12-08",
+    "time": "17:00",
+    "title": "Spotlight · FrontierSmith · #S1419",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 2 · 17:00–20:00 · ICC Sydney Halls 1–4 · #S1419",
+    "sourceUrl": "https://arxiv.org/abs/2605.14445"
+  },
+  {
+    "id": "neurips26-aem",
+    "date": "2026-12-08",
+    "time": "17:00",
+    "title": "Poster · AEM · #S2911",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 2 · 17:00–20:00 · ICC Sydney Halls 1–4 · #S2911",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/154854"
+  },
+  {
+    "id": "neurips26-taco",
+    "date": "2026-12-08",
+    "time": "17:00",
+    "title": "Poster · TACO · #S206",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 2 · 17:00–20:00 · ICC Sydney Halls 1–4 · #S206",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/152178"
+  },
+  {
+    "id": "neurips26-moe-pruning-oral",
+    "date": "2026-12-08",
+    "time": "",
+    "title": "Oral · Pruning and Distilling Mixture-of-Experts into Dense Language Models",
+    "category": "学业 / 实验",
+    "status": "tentative",
+    "done": false,
+    "note": "资料将该论文列为 Oral，但具体时段标注待定；同时提及 12/08 晚 Session 2。此处不推定时间，请以官方排期为准。",
+    "sourceUrl": "https://neurips.cc/virtual/2026/oral/150473"
+  },
+  {
+    "id": "neurips26-smart-oral",
+    "date": "2026-12-08",
+    "time": "16:30",
+    "title": "Oral · SMART: LLM-Free Multi-Agent Teaming",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Orals 1E · Parkside 1；资料建议 16:30 听 SMART。该 Oral 时段整体为 15:30–17:00。",
+    "sourceUrl": "https://neurips.cc/virtual/2026/session/176400"
+  },
+  {
+    "id": "neurips26-antisd",
+    "date": "2026-12-09",
+    "time": "10:00",
+    "title": "Poster · Anti-Self-Distillation (AntiSD) · #S4109",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 3 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S4109",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/149938"
+  },
+  {
+    "id": "neurips26-agentlens",
+    "date": "2026-12-09",
+    "time": "10:00",
+    "title": "Poster · AgentLens · #S414",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 3 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S414",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/138951"
+  },
+  {
+    "id": "neurips26-gcc",
+    "date": "2026-12-09",
+    "time": "10:00",
+    "title": "Poster · Git Context Controller (GCC) · #S4710",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 3 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S4710",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/152398"
+  },
+  {
+    "id": "neurips26-swe-atlas",
+    "date": "2026-12-09",
+    "time": "10:00",
+    "title": "Poster · SWE Atlas · #S4925",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 3 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S4925",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/138955"
+  },
+  {
+    "id": "neurips26-swe-chain",
+    "date": "2026-12-09",
+    "time": "10:00",
+    "title": "Poster · SWE-Chain · #S415",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 3 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S415",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/139028"
+  },
+  {
+    "id": "neurips26-old-logits",
+    "date": "2026-12-09",
+    "time": "10:00",
+    "title": "Poster · Missing Old Logits · #S2813",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 3 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S2813",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/148513"
+  },
+  {
+    "id": "neurips26-seirenes",
+    "date": "2026-12-09",
+    "time": "10:00",
+    "title": "Poster · Seirênes · #S2715",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 3 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S2715",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/153276"
+  },
+  {
+    "id": "neurips26-attacker-poster",
+    "date": "2026-12-09",
+    "time": "10:00",
+    "title": "Poster · The Attacker in the Mirror · Session 3",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 3 · 10:00–13:00 · ICC Sydney Halls 1–4。资料未提供展板号；该论文同日下午 16:15–16:30 在 Parkside 1 进行 Oral 2E。",
+    "sourceUrl": "https://neurips.cc/virtual/2026/oral/151514"
+  },
+  {
+    "id": "neurips26-ophsd",
+    "date": "2026-12-09",
+    "time": "17:00",
+    "title": "Poster · On-Policy Harness Self-Distillation (OPHSD) · #S4100",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 4 · 17:00–20:00 · ICC Sydney Halls 1–4 · #S4100",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/149380"
+  },
+  {
+    "id": "neurips26-skim",
+    "date": "2026-12-09",
+    "time": "17:00",
+    "title": "Poster · SKIM · #S4006",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 4 · 17:00–20:00 · ICC Sydney Halls 1–4 · #S4006",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/152785"
+  },
+  {
+    "id": "neurips26-aru",
+    "date": "2026-12-09",
+    "time": "17:00",
+    "title": "Poster · ARU · #S1302",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 4 · 17:00–20:00 · ICC Sydney Halls 1–4 · #S1302",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/154471"
+  },
+  {
+    "id": "neurips26-m2a",
+    "date": "2026-12-09",
+    "time": "17:00",
+    "title": "Poster · M2A · #S1308",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 4 · 17:00–20:00 · ICC Sydney Halls 1–4 · #S1308",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/153004"
+  },
+  {
+    "id": "neurips26-preping",
+    "date": "2026-12-09",
+    "time": "17:00",
+    "title": "Poster · PREPING · #S2019",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 4 · 17:00–20:00 · ICC Sydney Halls 1–4 · #S2019",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/153705"
+  },
+  {
+    "id": "neurips26-oral-2a",
+    "date": "2026-12-09",
+    "time": "15:30",
+    "title": "Orals 2A · LLM Training, Scaling & Efficient Reasoning",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "15:30–17:00 · TikTok Entertainment Centre。资料将该场标注为 LLM Training, Scaling & Efficient Reasoning。",
+    "sourceUrl": "https://qrsntu.org/service/neurips26/schedule/"
+  },
+  {
+    "id": "neurips26-attacker-oral",
+    "date": "2026-12-09",
+    "time": "16:15",
+    "title": "Oral · The Attacker in the Mirror",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "16:15–16:30 · Parkside 1 · Orals 2E。论文也列在当天 Session 3 Poster；展板号未提供。",
+    "sourceUrl": "https://neurips.cc/virtual/2026/oral/151514"
+  },
+  {
+    "id": "neurips26-vopd",
+    "date": "2026-12-10",
+    "time": "10:00",
+    "title": "Poster · vOPD · 展板号待确认",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 5 · 10:00–13:00 · ICC Sydney Halls 1–4。资料注明展板号待贴。",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/149290"
+  },
+  {
+    "id": "neurips26-eventlens",
+    "date": "2026-12-10",
+    "time": "10:00",
+    "title": "Poster · EventLens (Multi-Teacher OPD) · #S3502",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 5 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S3502",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/153545"
+  },
+  {
+    "id": "neurips26-src",
+    "date": "2026-12-10",
+    "time": "10:00",
+    "title": "Poster · See, Read, Compare (SRC) · #S4618",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 5 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S4618",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/152566"
+  },
+  {
+    "id": "neurips26-swe-git-bench",
+    "date": "2026-12-10",
+    "time": "10:00",
+    "title": "Poster · SWE-Git-Bench · #S314",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 5 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S314",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/139812"
+  },
+  {
+    "id": "neurips26-learning-to-commit",
+    "date": "2026-12-10",
+    "time": "10:00",
+    "title": "Poster · Learning to Commit · 展板号待确认",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 5 · 10:00–13:00 · ICC Sydney Halls 1–4。资料未提供展板号，现场核对导览牌。",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/150227"
+  },
+  {
+    "id": "neurips26-scope",
+    "date": "2026-12-10",
+    "time": "10:00",
+    "title": "Poster · SCOPE · #S2103",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 5 · 10:00–13:00 · ICC Sydney Halls 1–4 · #S2103",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/148234"
+  },
+  {
+    "id": "neurips26-ssd",
+    "date": "2026-12-10",
+    "time": "17:00",
+    "title": "Poster · Speculative Self-Distillation (SSD) · #S4001",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 6 · 17:00–20:00 · ICC Sydney Halls 1–4 · #S4001",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/155356"
+  },
+  {
+    "id": "neurips26-swe-crafter",
+    "date": "2026-12-10",
+    "time": "17:00",
+    "title": "Poster · SWE-Crafter · 展板号待确认",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 6 · 17:00–20:00 · ICC Sydney Halls 1–4。资料未提供展板号，现场核对导览牌。",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/155568"
+  },
+  {
+    "id": "neurips26-gasp",
+    "date": "2026-12-10",
+    "time": "17:00",
+    "title": "Poster · GASP · 展板号待确认",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "Poster Session 6 · 17:00–20:00 · ICC Sydney Halls 1–4。资料仅标注 12/10 晚，展板号未提供。",
+    "sourceUrl": "https://neurips.cc/virtual/2026/poster/154688"
+  },
+  {
+    "id": "neurips26-oral-3a",
+    "date": "2026-12-10",
+    "time": "15:30",
+    "title": "Orals 3A · LLM Agents & Program Synthesis",
+    "category": "学业 / 实验",
+    "status": "planned",
+    "done": false,
+    "note": "15:30–17:00 · TikTok Entertainment Centre。资料标注该 Oral Session 共 5 篇论文。",
+    "sourceUrl": "https://qrsntu.org/service/neurips26/event/176406/"
+  }
+];
+  for (const activity of neuripsActivities) {
+    if (!state.tasks.some(item => item.id === activity.id)) state.tasks.push({ ...activity });
+  }
+  state.version = 108;
+  needsMigration = true;
+}
 const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 let selectedDate = isDate(today) ? today : dates[0].iso;
 let period = "all";
@@ -1215,7 +1719,7 @@ function renderDetail() {
   element("prev-day").disabled = index === 0;
   element("next-day").disabled = index === dates.length - 1;
   const tasks = tasksFor(selectedDate);
-  element("tasks").innerHTML = tasks.length ? tasks.map(task => `<div class="task ${task.done ? "done" : ""}"><input type="checkbox" id="check-${task.id}" data-check="${task.id}" ${task.done ? "checked" : ""}><div class="task-body"><label class="task-heading" for="check-${task.id}">${escapeHtml(task.title)}</label><p class="task-meta ${task.time ? "fixed" : ""}">${task.time || "灵活安排"} · ${escapeHtml(task.category)}${task.status !== "planned" ? ` · ${statuses[task.status]}` : ""}</p>${task.note ? `<p class="task-note">${escapeHtml(task.note)}</p>` : ""}${task.id === "bytedance-advancement-plan-1117" ? `<p class="task-note"><a href="${BYTEDANCE_PROGRESS_SHEET_URL}" target="_blank" rel="noopener noreferrer">Google Sheets · 字节推进联系人表</a></p>` : ""}${task.id === "nvidia-neurips-register-1121" ? `<p class="task-note"><a href="${NVIDIA_CELEBRATION_URL}" target="_blank" rel="noopener noreferrer">Luma · NVIDIA 活动报名</a></p>` : ""}${task.id === "ant-jd-preparation-1029" ? `<p class="task-note"><a href="${ANT_JD_URL}" target="_blank" rel="noopener noreferrer">蚂蚁官网 JD</a></p>` : ""}${campusJdUrls[task.id] ? `<p class="task-note"><a href="${campusJdUrls[task.id]}" target="_blank" rel="noopener noreferrer">BOSS 直聘 · 查看岗位 JD</a></p>` : ""}${task.id === "huawei-car-bu-research-contact-1102" ? `<p class="task-note"><a href="${HUAWEI_CAREER_URL}" target="_blank" rel="noopener noreferrer">华为招聘官网 · 校园招聘</a></p>` : ""}${task.id === "visa-submit" ? `<p class="task-note"><a href="${IMMIACCOUNT_URL}" target="_blank" rel="noopener noreferrer">ImmiAccount · 继续检查申请草稿</a></p>` : ""}</div><div class="task-actions"><button class="icon-button" data-edit="${task.id}" title="编辑事项" aria-label="编辑 ${escapeHtml(task.title)}"><i data-lucide="pencil"></i></button><button class="icon-button" data-delete="${task.id}" title="删除事项" aria-label="删除 ${escapeHtml(task.title)}"><i data-lucide="trash-2"></i></button></div></div>`).join("") : '<p class="muted small">今天先留白。</p>';
+  element("tasks").innerHTML = tasks.length ? tasks.map(task => `<div class="task ${task.done ? "done" : ""}"><input type="checkbox" id="check-${task.id}" data-check="${task.id}" ${task.done ? "checked" : ""}><div class="task-body"><label class="task-heading" for="check-${task.id}">${escapeHtml(task.title)}</label><p class="task-meta ${task.time ? "fixed" : ""}">${task.time || "灵活安排"} · ${escapeHtml(task.category)}${task.status !== "planned" ? ` · ${statuses[task.status]}` : ""}</p>${task.note ? `<p class="task-note">${escapeHtml(task.note)}</p>` : ""}${task.sourceUrl ? `<p class="task-note"><a href="${escapeHtml(task.sourceUrl)}" target="_blank" rel="noopener noreferrer">来源 · 查看论文 / 官方日程</a></p>` : ""}${task.id === "bytedance-advancement-plan-1117" ? `<p class="task-note"><a href="${BYTEDANCE_PROGRESS_SHEET_URL}" target="_blank" rel="noopener noreferrer">Google Sheets · 字节推进联系人表</a></p>` : ""}${task.id === "nvidia-neurips-register-1121" ? `<p class="task-note"><a href="${NVIDIA_CELEBRATION_URL}" target="_blank" rel="noopener noreferrer">Luma · NVIDIA 活动报名</a></p>` : ""}${task.id === "ant-jd-preparation-1029" ? `<p class="task-note"><a href="${ANT_JD_URL}" target="_blank" rel="noopener noreferrer">蚂蚁官网 JD</a></p>` : ""}${campusJdUrls[task.id] ? `<p class="task-note"><a href="${campusJdUrls[task.id]}" target="_blank" rel="noopener noreferrer">BOSS 直聘 · 查看岗位 JD</a></p>` : ""}${task.id === "huawei-car-bu-research-contact-1102" ? `<p class="task-note"><a href="${HUAWEI_CAREER_URL}" target="_blank" rel="noopener noreferrer">华为招聘官网 · 校园招聘</a></p>` : ""}${task.id === "visa-submit" ? `<p class="task-note"><a href="${IMMIACCOUNT_URL}" target="_blank" rel="noopener noreferrer">ImmiAccount · 继续检查申请草稿</a></p>` : ""}</div><div class="task-actions"><button class="icon-button" data-edit="${task.id}" title="编辑事项" aria-label="编辑 ${escapeHtml(task.title)}"><i data-lucide="pencil"></i></button><button class="icon-button" data-delete="${task.id}" title="删除事项" aria-label="删除 ${escapeHtml(task.title)}"><i data-lucide="trash-2"></i></button></div></div>`).join("") : '<p class="muted small">今天先留白。</p>';
   const note = state.days[selectedDate] || { flight: false, flightNote: "", hotelCheck: false, hotelNote: "", note: "" };
   element("flight-check").checked = note.flight;
   element("flight-note").value = note.flightNote;
@@ -1275,7 +1779,7 @@ element("task-form").addEventListener("submit", event => {
   for (const field of ["title", "date", "time", "category", "status", "note"]) task[field] = element(`task-${field}`).value.trim();
   if (!task.title || !isDate(task.date)) { notify("请填写事项，并选择当前计划范围内的日期。"); return; }
   const index = state.tasks.findIndex(item => item.id === editingId);
-  if (index >= 0) { task.done = state.tasks[index].done; state.tasks[index] = task; } else state.tasks.push(task);
+  if (index >= 0) { task.done = state.tasks[index].done; if (state.tasks[index].sourceUrl) task.sourceUrl = state.tasks[index].sourceUrl; state.tasks[index] = task; } else state.tasks.push(task);
   persist(); element("task-dialog").close();
   if (period !== "all" && task.date.slice(5, 7) !== period) document.querySelector('[data-period="all"]').click();
   selectDay(task.date);
