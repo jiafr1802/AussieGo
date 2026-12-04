@@ -277,3 +277,5 @@ dialog h2 { font-size: 22px; }
 .paper-guide-footnote { margin: 12px 0 0; color: var(--muted); font-size: 10px; }
 @media (max-width: 900px) { .paper-guide-heading { grid-template-columns: 1fr; gap: 18px; } .paper-guide-stats { max-width: 280px; } .paper-guide-grid { grid-template-columns: 1fr 1fr; } .paper-guide-feature { grid-column: 1 / -1; } }
 @media (max-width: 650px) { .paper-guide-section { padding: 34px 5% 40px; } .paper-guide-heading h2 { font-size: 27px; } .paper-guide-grid { grid-template-columns: 1fr; } .paper-guide-feature { grid-column: auto; min-height: 205px; } .paper-guide-session { min-height: 0; } }
+
+/* 2026 Sydney café & food guide */

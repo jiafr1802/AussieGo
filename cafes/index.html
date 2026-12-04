@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>AussieGo · Sydney Café & Food Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=25">
+  <style>
+    .guide-hero{padding:48px 4vw 42px;background:var(--ink);color:#f7f1e5;position:relative}
+    .guide-hero:after{content:"";position:absolute;inset:auto 0 0;height:6px;background:linear-gradient(90deg,var(--red) 0 34%,#d8aa32 34% 54%,var(--blue) 54% 78%,var(--olive) 78%)}
+    .guide-hero-inner,.guide-main{max-width:1240px;margin:auto}
+    .guide-hero h1{font-size:clamp(36px,5vw,58px);margin:0 0 12px}
+    .guide-hero p{max-width:760px;color:#f7f1e5c9;line-height:1.9;margin:0;font-size:13px}
+    .guide-stats{display:flex;gap:0;margin-top:26px;border-top:1px solid #ffffff40;border-bottom:1px solid #ffffff40;width:max-content;max-width:100%}
+    .guide-stats div{padding:12px 24px 12px 0;margin-right:24px;border-right:1px solid #ffffff40}
+    .guide-stats div:last-child{border:0;margin:0}
+    .guide-stats strong,.guide-stats span{display:block}
+    .guide-stats strong{font:600 25px "Noto Serif SC",serif}
+    .guide-stats span{font-size:10px;color:#f7f1e5a8}
+    .guide-main{padding:28px 4vw 64px}
+    .guide-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:0 0 24px;border-bottom:1px solid var(--line)}
+    .guide-search{min-width:min(100%,320px);flex:1;max-width:460px;border:1px solid var(--line);background:#fffdf8;padding:11px 13px}
+    .guide-filters{display:flex;gap:7px;flex-wrap:wrap}
+    .guide-filters button{border:1px solid var(--line);background:#fffdf8;padding:9px 12px;font-size:11px}
+    .guide-filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .guide-section{padding:34px 0 12px;scroll-margin-top:90px}
+    .guide-section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:17px}
+    .guide-section-head h2{font-size:27px;margin:6px 0 4px;font-weight:500}
+    .guide-section-head p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}
+    .guide-count{font-size:11px;color:var(--muted);white-space:nowrap}
+    .venue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+    .venue-card{display:flex;flex-direction:column;min-height:205px;background:#fffdf8;border:1px solid var(--line);padding:17px}
+    .venue-top{display:flex;align-items:start;justify-content:space-between;gap:8px}
+    .venue-type{font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);line-height:1.5}
+    .venue-price{font-size:11px;color:var(--red);white-space:nowrap}
+    .venue-card h3{font-size:18px;line-height:1.35;margin:9px 0 4px;font-weight:600}
+    .venue-area{font-size:10px;color:var(--muted)}
+    .venue-card p{font-size:11px;line-height:1.8;color:#55564f;margin:12px 0 16px}
+    .venue-card a{margin-top:auto;align-self:flex-start;font-size:11px;border-bottom:1px solid currentColor;padding-bottom:2px}
+    .guide-picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:24px 0 4px}
+    .guide-pick{padding:13px 14px;background:#eae5d9;border-left:2px solid var(--red)}
+    .guide-pick b{display:block;font:600 13px "Noto Serif SC",serif;margin-bottom:5px}
+    .guide-pick span{font-size:10px;color:var(--muted);line-height:1.6}
+    .guide-empty{grid-column:1/-1;padding:25px;border:1px dashed var(--line);color:var(--muted);font-size:12px}
+    .guide-note{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:10px;line-height:1.8;color:var(--muted)}
+    @media(max-width:900px){.venue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.guide-hero{padding:36px 5%}.guide-main{padding:24px 5% 48px}.guide-stats div{padding-right:14px;margin-right:14px}.guide-stats strong{font-size:21px}.venue-grid,.guide-picks{grid-template-columns:1fr}.guide-section-head{align-items:start;flex-direction:column}.guide-section-head h2{font-size:24px}.venue-card{min-height:0}.guide-toolbar{align-items:stretch}.guide-search{max-width:none}.guide-filters{display:grid;grid-template-columns:repeat(3,1fr)}.guide-filters button{padding:9px 7px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../"><span class="brand-mark">行</span><strong>AussieGo <span>悉尼指南</span></strong></a>
+    <nav class="route-line" aria-label="页面导航"><a href="#coffee">咖啡与早餐</a><i></i><a href="#near-icc">会场餐饮</a><i></i><a href="../">返回首页</a></nav>
+  </header>
+  <section class="guide-hero">
+    <div class="guide-hero-inner">
+      <p class="eyebrow">SYDNEY / COFFEE, BAKERIES & FOOD</p>
+      <h1>Sydney Café & Food Guide</h1>
+      <p>From specialty coffee bars and neighbourhood bakeries to quick bites around the ICC. A practical shortlist adapted from Blackbird's Sydney Guide for NeurIPS 2026 — with one-tap Google Maps links.</p>
+      <div class="guide-stats"><div><strong>13</strong><span>Cafés & bakeries</span></div><div><strong>13</strong><span>Food & casual spots</span></div><div><strong>26</strong><span>Places to explore</span></div></div>
+    </div>
+  </section>
+  <main class="guide-main">
+    <div class="guide-toolbar">
+      <input class="guide-search" id="venue-search" type="search" placeholder="Search a place, neighbourhood or food..." aria-label="搜索店铺、区域或食物">
+      <div class="guide-filters" role="group" aria-label="筛选类别">
+        <button class="active" data-filter="all" aria-pressed="true">All 26</button>
+        <button data-filter="coffee" aria-pressed="false">Coffee & Breakfast</button>
+        <button data-filter="food" aria-pressed="false">Near the ICC</button>
+      </div>
+    </div>
+    <div class="guide-picks">
+      <div class="guide-pick"><b>Before a session</b><span>Skittle Lane · Pablo & Rusty's — CBD coffee stops</span></div>
+      <div class="guide-pick"><b>Surry Hills coffee crawl</b><span>Single O · Artificer · Reuben Hills · Paramount</span></div>
+      <div class="guide-pick"><b>Between sessions</b><span>Chat Thai · Mamak · Gumshara · Emperor's Puffs</span></div>
+      <div class="guide-pick"><b>After the conference</b><span>Ho Jiak · Nakano Darling · Belles Hot Chicken</span></div>
+    </div>
+    <section class="guide-section" id="coffee">
+      <div class="guide-section-head"><div><p class="eyebrow section-index">01 / COFFEE & BREAKFAST</p><h2>Cafés, Roasters & Bakeries</h2><p>Specialty coffee, brunch, pastries and a few destination-worthy stops across Sydney.</p></div><span class="guide-count" id="coffee-count">13 places</span></div>
+      <div class="venue-grid" id="coffee-grid"></div>
+    </section>
+    <section class="guide-section" id="near-icc">
+      <div class="guide-section-head"><div><p class="eyebrow section-index">02 / NEAR THE ICC</p><h2>Food, Snacks & Casual Drinks</h2><p>Mostly around Haymarket, Chinatown and Darling Square, with a few CBD, Barangaroo and Central options.</p></div><span class="guide-count" id="food-count">13 places</span></div>
+      <div class="venue-grid" id="food-grid"></div>
+    </section>
+    <p class="guide-note">Source: Blackbird's Sydney Guide for NeurIPS 2026, as provided in the screenshots. Short descriptions are translated and lightly edited from the original recommendations. Google Maps links open a place search; check the current pin, opening hours and service details before heading out. The original price markers ($ / $$) are retained only where shown in the café list.</p>
+  </main>
+  <footer><div><strong>AussieGo</strong><span>SYDNEY · 2026</span></div><div class="footer-actions"><a class="text-button" href="../">返回旅行主页</a></div><p>Local notes for coffee breaks, meals and exploring Sydney between conference sessions.</p></footer>
+  <script id="venue-data" type="application/json">[{"section":"coffee","name":"Skittle Lane","type":"Specialty coffee bar","area":"King St · CBD","price":"$","why":"市中心的精品咖啡吧，以咖啡本身为主打，适合开会前快速买一杯好咖啡。","query":"Skittle Lane 40 King Street Sydney NSW 2000 Australia"},{"section":"coffee","name":"Pablo & Rusty's","type":"Roaster and cafe","area":"Castlereagh St · CBD","price":"$","why":"本地精品烘焙品牌的咖啡馆，适合会议前顺路喝咖啡，也有早餐和简餐。","query":"Pablo and Rustys 161 Castlereagh Street Sydney NSW 2000 Australia"},{"section":"coffee","name":"Paramount Coffee Project + AP Bakery","type":"Cafe and bakery","area":"Commonwealth St · Surry Hills","price":"$$","why":"位于 Paramount House。适合吃早餐、咖啡和 pastry，楼上还有书店和电影院，可以安排成半天的城市文化体验。","query":"Paramount Coffee Project AP Bakery 80 Commonwealth Street Surry Hills Sydney Australia"},{"section":"coffee","name":"Single O","type":"Roaster and cafe","area":"Reservoir St · Surry Hills","price":"$","why":"悉尼咖啡文化的重要先驱之一。值得关注它的单一产地咖啡、特色 brew 和早餐。","query":"Single O 60 64 Reservoir Street Surry Hills Sydney Australia"},{"section":"coffee","name":"Artificer","type":"Coffee bar","area":"Bourke St · Surry Hills","price":"$","why":"极简主义咖啡吧，尤其关注手冲和 filter coffee。适合对咖啡豆、萃取方式感兴趣的人。","query":"Artificer Coffee Bourke Street Surry Hills Sydney Australia"},{"section":"coffee","name":"Bar Conte","type":"Cafe by day · Negroni bar by night","area":"Riley St · Surry Hills","price":"$$","why":"白天是咖啡馆，晚上转为 Negroni 酒吧。Blackbird 团队的常去地点，晚上尤其有特色。","query":"Bar Conte Riley Street Surry Hills Sydney Australia"},{"section":"coffee","name":"Reuben Hills","type":"Roaster and cafe","area":"Albion St · Surry Hills","price":"$","why":"悉尼的咖啡老牌店，既有自己的烘焙体系，也有完整的 brunch 体验。","query":"Reuben Hills Albion Street Surry Hills Sydney Australia"},{"section":"coffee","name":"Overflow Room","type":"Tiny coffee room","area":"Laneway · Surry Hills","price":"$","why":"来自 Algorithm 团队的小型咖啡空间。特色是带奶泡的 signature drinks 和烤制 croissant bread。","query":"Overflow Room Surry Hills Sydney Australia"},{"section":"coffee","name":"September Studio","type":"Florist turned cafe","area":"Boundary St · Darlinghurst","price":"$","why":"从花店转型的咖啡馆，有花园氛围，提供咖啡、抹茶和 Iggy's 牛角包，而且允许带狗。","query":"September Studio Boundary Street Darlinghurst Sydney Australia"},{"section":"coffee","name":"Adelaide's Kitchen","type":"Bakery cafe","area":"Regent St · Paddington","price":"$","why":"特色是表面带糖壳的 scones，搭配果酱和奶油；还有豆蔻奶油冷萃。适合 Centennial Park 散步后去。","query":"Adelaides Kitchen Regent Street Paddington Sydney Australia"},{"section":"coffee","name":"Parami","type":"Japanese onigiri cafe","area":"Alberta St · CBD / Surry Hills edge","price":"$","why":"日式饭团专门店，每天制作大量新鲜 onigiri，同时提供 Single O 咖啡和单一产地抹茶。适合轻食。","query":"Parami Alberta Street Sydney NSW 2000 Australia"},{"section":"coffee","name":"Lune","type":"Croissanterie","area":"Rosebery","price":"$","why":"以制作周期长达三天的牛角包闻名。值得 pastry 爱好者专程前往。","query":"Lune Croissanterie Rosebery Sydney Australia"},{"section":"coffee","name":"Fiore Bread","type":"Bakery","area":"Milsons Point","price":"$","why":"面包店，推荐 Persian love cake 和 panini。可以和 Blues Point Reserve 的海港大桥观景点结合起来。","query":"Fiore Bread Milsons Point Sydney Australia"},{"section":"food","name":"Chat Thai","type":"Thai","area":"Campbell St · Haymarket","why":"悉尼很有代表性的泰餐馆，排队效率不错，适合想快速吃顿正餐的时候。","query":"Chat Thai Campbell Street Haymarket Sydney Australia"},{"section":"food","name":"Gumshara","type":"Ramen","area":"Kimber Lane · Haymarket","why":"以极其浓厚的豚骨汤底闻名，汤浓到几乎可以让勺子立起来。适合重口味拉面爱好者。","query":"Gumshara Kimber Lane Haymarket Sydney Australia"},{"section":"food","name":"Mamak","type":"Malaysian","area":"Goulburn St · Haymarket","why":"重点是 Roti 和 Satay。Blackbird 的评价是便宜、热闹、很有烟火气。","query":"Mamak Goulburn Street Haymarket Sydney Australia"},{"section":"food","name":"Ho Jiak","type":"Malaysian","area":"Hay St · Haymarket","why":"偏槟城家常风味，推荐 Char Kway Teow（炒粿条）和镬气十足的炒蟹，适合多人聚餐。","query":"Ho Jiak Hay Street Haymarket Sydney Australia"},{"section":"food","name":"Emperor's Puffs","type":"Street snack","area":"Dixon St · Chinatown","why":"唐人街的街头小窗口，主打刚出炉的热 custard puffs，适合逛街时买一份甜点。","query":"Emperors Puffs Dixon Street Chinatown Sydney Australia"},{"section":"food","name":"Batch Brewing","type":"Brewery taproom","area":"Darling Square · Haymarket","why":"本地 craft brewery 的 taproom，距离 ICC 很近。原指南提到工作日 Happy Hour 有 A$10 pint，适合会后放松。","query":"Batch Brewing Darling Square Sydney Australia"},{"section":"food","name":"Yo-Chi","type":"Frozen yoghurt","area":"World Square · CBD","why":"自助冻酸奶，适合下午茶或吃完正餐后的甜点。","query":"Yo Chi World Square Sydney Australia"},{"section":"food","name":"Porkfat","type":"Thai","area":"Quay St · Haymarket","why":"只有约 30 个座位的小店，菜单随市场食材变化。推荐关注 Phuket 风格的蟹肉或虾咖喱。","query":"Porkfat Quay Street Haymarket Sydney Australia"},{"section":"food","name":"Yok Yor Thai Food Factory","type":"Regional Thai","area":"Castlereagh St · Haymarket","why":"偏泰国地方风味，推荐 Boat Noodles（船面）。适合喜欢更地道、更重口味泰餐的人。","query":"Yok Yor Thai Food Factory Castlereagh Street Sydney Australia"},{"section":"food","name":"Nichi Getsu Dō","type":"Sapporo-style ramen","area":"Kent St · CBD","why":"推荐味噌拉面，搭配烤猪五花 Chashu。适合想吃一碗热乎日式拉面的晚上。","query":"Nichi Getsu Do Kent Street Sydney Australia"},{"section":"food","name":"Nakano Darling","type":"Japanese izakaya","area":"Steam Mill Lane · Darling Square","why":"日式 izakaya，推荐唐扬炸鸡、饺子和 Highball。还有榻榻米座位，适合晚上和朋友一起吃饭聊天。","query":"Nakano Darling Steam Mill Lane Darling Square Sydney Australia"},{"section":"food","name":"Belles Hot Chicken","type":"Nashville hot chicken","area":"Barangaroo Ave · Barangaroo","why":"美式 Nashville 风格辣炸鸡，主打 Hot Chicken Sandwich。靠近海滨，适合吃饭顺便散步。","query":"Belles Hot Chicken Barangaroo Sydney Australia"},{"section":"food","name":"City Oltra","type":"Pizza bar","area":"Eddy Ave · Central Station","why":"提供薄底脆皮披萨和厚底方形 pan pizza。原指南标注周一休息。","query":"City Oltra Eddy Avenue Sydney Australia"}]</script>
+  <script>
+    const venues = JSON.parse(document.getElementById("venue-data").textContent);
+    const search = document.getElementById("venue-search");
+    const buttons = [...document.querySelectorAll("[data-filter]")];
+    let filter = "all";
+    const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function card(v) {
+      const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v.query);
+      return '<article class="venue-card"><div class="venue-top"><span class="venue-type">'+esc(v.type)+'</span>'+(v.price?'<span class="venue-price">'+esc(v.price)+'</span>':'')+'</div><h3>'+esc(v.name)+'</h3><span class="venue-area">'+esc(v.area)+'</span><p>'+esc(v.why)+'</p><a href="'+url+'" target="_blank" rel="noopener noreferrer">Google Maps ↗</a></article>';
+    }
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const items = venues.filter(v => (filter === "all" || v.section === filter) && (!q || [v.name,v.type,v.area,v.why].join(" ").toLowerCase().includes(q)));
+      for (const [section,gridId,countId] of [["coffee","coffee-grid","coffee-count"],["food","food-grid","food-count"]]) {
+        const sectionItems = items.filter(v => v.section === section);
+        const grid = document.getElementById(gridId);
+        grid.innerHTML = sectionItems.length ? sectionItems.map(card).join("") : '<div class="guide-empty">No matching places. Try another keyword or filter.</div>';
+        document.getElementById(countId).textContent = sectionItems.length + " places";
+        document.getElementById(section === "coffee" ? "coffee" : "near-icc").hidden = filter !== "all" && filter !== section;
+      }
+      buttons.forEach(b => {const active=b.dataset.filter===filter;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+    }
+    buttons.forEach(b => b.addEventListener("click",()=>{filter=b.dataset.filter;render();}));
+    search.addEventListener("input",render);
+    render();
+  </script>
+</body>
+</html>
