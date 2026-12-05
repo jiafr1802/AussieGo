@@ -6974,7 +6974,7 @@
                 </div>
               `
               : "";
-            const motivationText = String(p.pain || "").replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim();
+            const motivationText = String(p.pain || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
             const motivationSnippet = motivationText.length > 190 ? motivationText.slice(0, 190) + "…" : motivationText;
             return `
               <div class="grid-item ${noted ? "noted-card" : ""}" data-jump="${i}">
