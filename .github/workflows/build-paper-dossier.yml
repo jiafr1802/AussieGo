@@ -1,0 +1,28 @@
+name: Build NeurIPS 2026 Research Reading Guide PDF
+on:
+  push:
+    paths:
+      - 'tools/build_paper_dossier.py'
+      - '.github/workflows/build-paper-dossier.yml'
+permissions:
+  contents: read
+jobs:
+  build-paper-guide:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AussieGo
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install PDF dependencies
+        run: python -m pip install --upgrade pip reportlab pillow requests
+      - name: Build curated PDF
+        run: python tools/build_paper_dossier.py
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: neurips-2026-research-reading-guide
+          path: dist/NeurIPS_2026_Research_Reading_Guide.pdf
+          retention-days: 7
