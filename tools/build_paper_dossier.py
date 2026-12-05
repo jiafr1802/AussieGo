@@ -97,7 +97,7 @@ PRIORITY = [
 def clean(value):
     value = re.sub(r"<[^>]+>", " ", str(value or ""))
     value = html.unescape(value)
-    value = value.replace("\\u00a0", " ")
+    value = value.replace(chr(160), " ")
     replacements = {
         "·":" | ", "×":" x ", "→":" -> ", "←":" <- ", "↔":" <-> ",
         "−":"-", "–":"-", "—":"-", "≥":">=", "≤":"<=", "≈":"~",
@@ -115,8 +115,8 @@ def clean(value):
     }
     for src, dst in replacements.items():
         value = value.replace(src, dst)
-    value = re.sub(r"[\\U00010000-\\U0010ffff]", "", value)
-    value = re.sub(r"\\s+", " ", value).strip()
+    value = "".join(ch for ch in value if ord(ch) <= 0xFFFF)
+    value = " ".join(value.split()).strip()
     return value
 
 def esc(value):
