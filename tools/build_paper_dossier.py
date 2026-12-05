@@ -97,8 +97,26 @@ PRIORITY = [
 def clean(value):
     value = re.sub(r"<[^>]+>", " ", str(value or ""))
     value = html.unescape(value)
-    value = value.replace("\u00a0", " ")
-    value = re.sub(r"\s+", " ", value).strip()
+    value = value.replace("\\u00a0", " ")
+    replacements = {
+        "·":" | ", "×":" x ", "→":" -> ", "←":" <- ", "↔":" <-> ",
+        "−":"-", "–":"-", "—":"-", "≥":">=", "≤":"<=", "≈":"~",
+        "≠":"!=", "±":"+/-", "√":"sqrt", "∈":" in ", "∉":" not in ",
+        "∩":" intersect ", "∪":" union ", "∧":" and ", "∨":" or ",
+        "∥":"||", "⊥":"perp", "∅":"empty", "∝":" proportional to ",
+        "∑":"sum", "∇":"grad", "π":"pi", "θ":"theta", "τ":"tau",
+        "ε":"epsilon", "Δ":"Delta", "α":"alpha", "λ":"lambda",
+        "κ":"kappa", "ρ":"rho", "σ":"sigma", "μ":"mu", "φ":"phi",
+        "β":"beta", "γ":"gamma", "η":"eta", "ω":"omega", "ŷ":"y_hat",
+        "ₜ":"_t", "ₛ":"_s", "ₖ":"_k", "ᵢ":"_i", "₁":"_1", "₂":"_2",
+        "₀":"_0", "⁺":"+", "⁻":"-", "⁰":"0", "¹":"1", "²":"2",
+        "³":"3", "⁴":"4", "⁵":"5", "⁶":"6", "⁷":"7", "⁸":"8", "⁹":"9",
+        "✓":"OK", "✗":"X", "⚠":"NOTE", "▶":">", "•":"-"
+    }
+    for src, dst in replacements.items():
+        value = value.replace(src, dst)
+    value = re.sub(r"[\\U00010000-\\U0010ffff]", "", value)
+    value = re.sub(r"\\s+", " ", value).strip()
     return value
 
 def esc(value):
@@ -242,7 +260,7 @@ def method_map(p, accent):
         Paragraph("→", ParagraphStyle("Arrow2", fontName="Helvetica-Bold", fontSize=16, leading=18, textColor=accent, alignment=TA_CENTER)),
         box_table("EVIDENCE", result, "#68734D"),
     ]
-    t = Table([cells], colWidths=[82*mm, 7*mm, 82*mm, 7*mm, 82*mm])
+    t = Table([cells], colWidths=[56*mm, 5*mm, 56*mm, 5*mm, 56*mm])
     t.setStyle(TableStyle([
         ("BACKGROUND",(0,0),(0,0),colors.HexColor("#F1E6DD")),
         ("BACKGROUND",(2,0),(2,0),colors.HexColor("#E6EEF0")),
@@ -269,13 +287,13 @@ def paper_links(p, figure_url):
             rows.append(link_markup(label, url))
     if figure_url:
         rows.append(link_markup("Original figure / poster image", figure_url, "#355A68"))
-    return "  ·  ".join(rows) if rows else "No external link listed in the deployed guide."
+    return "  |  ".join(rows) if rows else "No external link listed in the deployed guide."
 
 def schedule_text(p):
     session = clean(p.get("session_label"))
     board = clean(p.get("board"))
     days = " / ".join(p.get("days") or [])
-    base = f"{days}  ·  {session}  ·  {board}"
+    base = f"{days}  |  {session}  |  {board}"
     alert = clean(p.get("schedule_alert"))
     if alert:
         base += "<br/><font color='#9B4B2E'><b>Schedule note:</b> " + esc(alert[:360]) + ("…" if len(alert)>360 else "") + "</font>"
@@ -363,7 +381,7 @@ def main():
     story.append(Spacer(1, 25*mm))
     story.append(Paragraph("NEURIPS 2026", ParagraphStyle("N", fontName="Helvetica-Bold", fontSize=14, leading=18, textColor=colors.HexColor("#8D302B"))))
     story.append(Paragraph("Sydney Research<br/>Reading Guide", styles["CoverTitle"]))
-    story.append(Paragraph("三日主会论文 · 按研究方向分类 · 现场看展版", styles["CoverSub"]))
+    story.append(Paragraph("三日主会论文 / 按研究方向分类 / 现场看展版", styles["CoverSub"]))
     story.append(HRFlowable(width="100%", thickness=1.2, color=colors.HexColor("#8D302B"), spaceBefore=8, spaceAfter=12))
     story.append(Paragraph("45 papers  /  4 research clusters  /  Dec 8–10, 2026", ParagraphStyle("CoverLine", fontName="Helvetica", fontSize=10, leading=15, textColor=colors.HexColor("#4F4944"))))
     story.append(Spacer(1, 8*mm))
@@ -373,10 +391,10 @@ def main():
     ))
     story.append(Spacer(1, 10*mm))
     coverbox = Table([
-        [Paragraph("<b>01  OPD & Knowledge Distillation</b><br/>On-policy distillation · privileged teachers · model compression", styles["BodyCN"]),
-         Paragraph("<b>02  Agentic RL & Training Systems</b><br/>Multi-turn RL · asynchronous training · self-play · test-time scaling", styles["BodyCN"])],
-        [Paragraph("<b>03  Coding Agents, SWE & Harness</b><br/>SWE evaluation · verification · terminal agents · tool orchestration", styles["BodyCN"]),
-         Paragraph("<b>04  Memory, Skills & Self-Evolution</b><br/>Agent memory · skill optimisation · continual learning · multi-agent teams", styles["BodyCN"])]
+        [Paragraph("<b>01  OPD & Knowledge Distillation</b><br/>On-policy distillation / privileged teachers / model compression", styles["BodyCN"]),
+         Paragraph("<b>02  Agentic RL & Training Systems</b><br/>Multi-turn RL / asynchronous training / self-play / test-time scaling", styles["BodyCN"])],
+        [Paragraph("<b>03  Coding Agents, SWE & Harness</b><br/>SWE evaluation / verification / terminal agents / tool orchestration", styles["BodyCN"]),
+         Paragraph("<b>04  Memory, Skills & Self-Evolution</b><br/>Agent memory / skill optimisation / continual learning / multi-agent teams", styles["BodyCN"])]
     ], colWidths=[89*mm,89*mm], rowHeights=[27*mm,27*mm])
     coverbox.setStyle(TableStyle([
         ("BACKGROUND",(0,0),(0,0),colors.HexColor("#F1E4DC")),
