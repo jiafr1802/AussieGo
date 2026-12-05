@@ -97,7 +97,7 @@ PRIORITY = [
 def clean(value):
     value = re.sub(r"<[^>]+>", " ", str(value or ""))
     value = html.unescape(value)
-    value = value.replace(chr(160), " ")
+    value = value.replace(chr(160), " ").replace("|", "/")
     replacements = {
         "·":" | ", "×":" x ", "→":" -> ", "←":" <- ", "↔":" <-> ",
         "−":"-", "–":"-", "—":"-", "≥":">=", "≤":"<=", "≈":"~",
@@ -287,13 +287,13 @@ def paper_links(p, figure_url):
             rows.append(link_markup(label, url))
     if figure_url:
         rows.append(link_markup("Original figure / poster image", figure_url, "#355A68"))
-    return "  |  ".join(rows) if rows else "No external link listed in the deployed guide."
+    return "  /  ".join(rows) if rows else "No external link listed in the deployed guide."
 
 def schedule_text(p):
     session = clean(p.get("session_label"))
     board = clean(p.get("board"))
     days = " / ".join(p.get("days") or [])
-    base = f"{days}  |  {session}  |  {board}"
+    base = f"{days}  /  {session}  /  {board}" if len(p.get("days") or []) > 1 else f"{session}  /  {board}"
     alert = clean(p.get("schedule_alert"))
     if alert:
         base += "<br/><font color='#9B4B2E'><b>Schedule note:</b> " + esc(alert[:360]) + ("…" if len(alert)>360 else "") + "</font>"
@@ -327,7 +327,7 @@ def make_paper_page(p, figure_info):
     story.append(Paragraph("<b>Key results</b>  " + esc(p.get("result","")), styles["BodyCN"]))
     benches = p.get("benchmarks") or []
     if benches:
-        story.append(Paragraph("<b>Benchmarks</b>  " + esc(" · ".join(benches)), styles["SmallCN"]))
+        story.append(Paragraph("<b>Benchmarks</b>  " + esc(" / ".join(benches)), styles["SmallCN"]))
     story.append(Spacer(1, 6))
     story.append(method_map(p, accent))
     story.append(Spacer(1, 6))
